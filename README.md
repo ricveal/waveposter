@@ -18,6 +18,8 @@ Node y pnpm vienen de mise (`.tool-versions`).
 
 ```bash
 pnpm test       # unitarios (Vitest)
+pnpm e2e        # exportación real a PDF (Playwright; la primera vez:
+                # pnpm exec playwright install chromium)
 ```
 
 Diseño: `docs/superpowers/specs/2026-11-26-waveposter-design.md`.

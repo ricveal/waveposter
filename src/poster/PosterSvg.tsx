@@ -17,7 +17,9 @@ interface Props {
 
 const PAGE_WHITE = '#ffffff'
 const GRADIENT_ID = 'wave-gradient'
-// Same plain advances the measurer uses, so text fits identically everywhere
+// Same plain advances the measurer uses, so text fits identically everywhere.
+// Tracked text sets its exact width with textLength (svg2pdf turns it into PDF
+// character spacing; it ignores letter-spacing)
 const TEXT_STYLE = { fontKerning: 'none', fontVariantLigatures: 'none' } as const
 
 /** The poster in millimetres: used both as the preview and as the PDF source. */
@@ -51,7 +53,8 @@ export function PosterSvg({ settings, peaks, measure, showTrim = false, svgRef }
           y={line.y}
           fontFamily={FONTS[line.font].family}
           fontSize={line.size}
-          letterSpacing={line.tracking ? line.tracking * line.size : undefined}
+          textLength={line.tracking ? line.width : undefined}
+          lengthAdjust={line.tracking ? 'spacing' : undefined}
           fill={settings.textColor}
           style={TEXT_STYLE}
         >

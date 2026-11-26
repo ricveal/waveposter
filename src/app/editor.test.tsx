@@ -10,6 +10,7 @@ vi.mock('../audio/decode', () => ({
   decodeAudioFile: vi.fn(),
   channelsOf: (buffer: { channels: Float32Array[] }) => buffer.channels,
 }))
+vi.mock('../export/pdf', () => ({ buildPdf: () => Promise.reject(new Error('svg2pdf failed')) }))
 vi.mock('../fonts/measure', () => ({ loadMeasure: () => Promise.resolve(fakeMeasure) }))
 
 const decode = vi.mocked(decodeAudioFile)
@@ -58,4 +59,11 @@ test('changing density re-renders without calling decode again', async () => {
   fireEvent.change(screen.getByLabelText('Densidad'), { target: { value: '40' } })
   expect(document.querySelectorAll('main svg rect').length).not.toBe(before)
   expect(decode).toHaveBeenCalledTimes(1)
+})
+
+test('a failed export shows an error', async () => {
+  render(<App />)
+  await loadSong()
+  await userEvent.click(screen.getByRole('button', { name: 'Exportar PDF' }))
+  expect(await screen.findByRole('alert')).toHaveTextContent('No se pudo exportar el PDF')
 })

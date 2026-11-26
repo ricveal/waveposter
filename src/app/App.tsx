@@ -6,10 +6,13 @@ import { DropZone } from './DropZone'
 import { Preview } from './Preview'
 import { usePoster } from './usePoster'
 import { pdfFileName } from '../export/fileName'
+import { downloadPdf } from '../export/download'
 import { pageGeometry } from '../poster/geometry'
 
+const EXPORT_ERROR = 'No se pudo exportar el PDF'
+
 export default function App() {
-  const { settings, peaks, measure, error, loadFile, update, chooseTemplate } = usePoster()
+  const { settings, peaks, measure, error, setError, loadFile, update, chooseTemplate } = usePoster()
   const svgRef = useRef<SVGSVGElement>(null)
 
   async function exportPdf() {
@@ -17,9 +20,14 @@ export default function App() {
       return
     }
     const { page } = pageGeometry(settings.paper, settings.edge)
-    // Loaded on demand: the PDF libraries are large and only needed here
-    const { buildPdf, downloadPdf } = await import('../export/pdf')
-    downloadPdf(await buildPdf(svgRef.current, page), pdfFileName(settings.title, settings.artist))
+    try {
+      // Loaded on demand: the PDF libraries are large and only needed here
+      const { buildPdf } = await import('../export/pdf')
+      downloadPdf(await buildPdf(svgRef.current, page), pdfFileName(settings.title, settings.artist))
+      setError(null)
+    } catch {
+      setError(EXPORT_ERROR)
+    }
   }
 
   return (

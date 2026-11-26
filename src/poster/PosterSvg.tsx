@@ -4,7 +4,7 @@ import type { Measure } from '../fonts/measure'
 import { pageGeometry } from './geometry'
 import { layoutPoster } from './layout'
 import type { PosterSettings, Rect } from './types'
-import { waveShape, type WaveShape } from './waveform'
+import { waveShape, type Spoke, type WaveShape } from './waveform'
 
 interface Props {
   settings: PosterSettings
@@ -82,12 +82,26 @@ function Wave({ shape, fill }: { shape: WaveShape; fill: string }) {
   if (shape.kind === 'path') {
     return <path d={shape.d} fill={fill} />
   }
+  // Filled capsules, not stroked lines: svg2pdf can't paint a gradient stroke
   return (
-    <g stroke={fill} strokeWidth={shape.width} strokeLinecap="round">
+    <g fill={fill} data-wave>
       {shape.spokes.map((s, i) => (
-        <line key={i} x1={s.x1} y1={s.y1} x2={s.x2} y2={s.y2} />
+        <path key={i} d={capsulePath(s, shape.width / 2)} />
       ))}
     </g>
+  )
+}
+
+/** A line segment with round ends, as a closed outline of the given half-width. */
+function capsulePath(s: Spoke, r: number): string {
+  const angle = Math.atan2(s.y2 - s.y1, s.x2 - s.x1)
+  const nx = -Math.sin(angle) * r
+  const ny = Math.cos(angle) * r
+  const p = (x: number, y: number) => `${x.toFixed(3)} ${y.toFixed(3)}`
+  return (
+    `M${p(s.x1 + nx, s.y1 + ny)} L${p(s.x2 + nx, s.y2 + ny)} ` +
+    `A${r} ${r} 0 0 0 ${p(s.x2 - nx, s.y2 - ny)} L${p(s.x1 - nx, s.y1 - ny)} ` +
+    `A${r} ${r} 0 0 0 ${p(s.x1 + nx, s.y1 + ny)} Z`
   )
 }
 

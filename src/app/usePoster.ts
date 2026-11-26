@@ -41,5 +41,5 @@ export function usePoster() {
     setSettings((s) => applyTemplate(id, s))
   }, [])
 
-  return { settings, peaks, measure, error, loadFile, update, chooseTemplate }
+  return { settings, peaks, measure, error, setError, loadFile, update, chooseTemplate }
 }

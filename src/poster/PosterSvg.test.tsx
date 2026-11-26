@@ -55,3 +55,12 @@ test('no NaN anywhere in the markup', () => {
     expect(container.innerHTML).not.toContain('NaN')
   }
 })
+
+test('radial spokes are filled shapes so a gradient reaches the PDF', () => {
+  const svg = svgFor('circular', { waveColor2: '#ff0000' })
+  expect(svg.querySelectorAll('line')).toHaveLength(0)
+  const spokes = svg.querySelectorAll('g[data-wave] path')
+  expect(spokes).toHaveLength(160)
+  expect(spokes[0].closest('g')!.getAttribute('fill')).toBe('url(#wave-gradient)')
+  expect(spokes[0].closest('g')!.getAttribute('stroke')).toBeNull()
+})

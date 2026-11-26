@@ -26,15 +26,6 @@ export async function buildPdf(svg: SVGSVGElement, page: Rect): Promise<Blob> {
   return doc.output('blob')
 }
 
-export function downloadPdf(blob: Blob, name: string): void {
-  const url = URL.createObjectURL(blob)
-  const link = document.createElement('a')
-  link.href = url
-  link.download = name
-  link.click()
-  URL.revokeObjectURL(url)
-}
-
 async function registerFonts(doc: jsPDF): Promise<void> {
   for (const id of FONT_IDS) {
     const font = FONTS[id]

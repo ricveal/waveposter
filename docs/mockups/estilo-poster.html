@@ -1,0 +1,81 @@
+<h2>¿Qué estilo de póster te atrae?</h2>
+<p class="subtitle">Tres direcciones de partida, con una canción de ejemplo. El editor permitirá ajustar colores y tipografía; esto es para elegir la base. Puedes marcar más de una.</p>
+
+<div class="cards" data-multiselect>
+  <div class="card" data-choice="minimal" onclick="toggleSelect(this)">
+    <div class="card-image" style="background:#f4f1ea;display:flex;justify-content:center;padding:16px">
+      <svg viewBox="0 0 210 297" style="width:180px;background:#fbf9f4;box-shadow:0 2px 8px rgba(0,0,0,.15)">
+        <g id="w-minimal" transform="translate(25,120)" fill="#1d1d1d"></g>
+        <text x="105" y="205" text-anchor="middle" font-family="Georgia,serif" font-size="11" fill="#1d1d1d" letter-spacing="1">BOHEMIAN RHAPSODY</text>
+        <text x="105" y="218" text-anchor="middle" font-family="Georgia,serif" font-size="6.5" fill="#555" font-style="italic">Queen · 1975</text>
+      </svg>
+    </div>
+    <div class="card-body">
+      <h3>A · Minimal</h3>
+      <p>Fondo claro, barras finas centradas y texto pequeño con serifa. Discreto y elegante para colgar en casa.</p>
+    </div>
+  </div>
+
+  <div class="card" data-choice="bold" onclick="toggleSelect(this)">
+    <div class="card-image" style="background:#f4f1ea;display:flex;justify-content:center;padding:16px">
+      <svg viewBox="0 0 210 297" style="width:180px;background:#14161f;box-shadow:0 2px 8px rgba(0,0,0,.3)">
+        <defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#ff6b6b"/><stop offset="1" stop-color="#ffd166"/></linearGradient></defs>
+        <text x="16" y="48" font-family="Helvetica,Arial,sans-serif" font-weight="800" font-size="24" fill="#fff">BOHEMIAN</text>
+        <text x="16" y="74" font-family="Helvetica,Arial,sans-serif" font-weight="800" font-size="24" fill="#fff">RHAPSODY</text>
+        <text x="16" y="90" font-family="Helvetica,Arial,sans-serif" font-size="8" fill="#aab">QUEEN</text>
+        <g id="w-bold" transform="translate(0,190)" fill="url(#g)"></g>
+      </svg>
+    </div>
+    <div class="card-body">
+      <h3>B · Contundente</h3>
+      <p>Fondo oscuro, título grande arriba y la onda a sangre en color degradado. Más llamativo, tipo cartel de concierto.</p>
+    </div>
+  </div>
+
+  <div class="card" data-choice="circular" onclick="toggleSelect(this)">
+    <div class="card-image" style="background:#f4f1ea;display:flex;justify-content:center;padding:16px">
+      <svg viewBox="0 0 210 297" style="width:180px;background:#e9efe8;box-shadow:0 2px 8px rgba(0,0,0,.15)">
+        <g id="w-circular" transform="translate(105,125)" stroke="#2f4a3a" stroke-width="1.6" stroke-linecap="round"></g>
+        <text x="105" y="228" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="10" fill="#2f4a3a" letter-spacing="2">BOHEMIAN RHAPSODY</text>
+        <text x="105" y="241" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="6" fill="#5b7466" letter-spacing="1.5">QUEEN</text>
+      </svg>
+    </div>
+    <div class="card-body">
+      <h3>C · Circular</h3>
+      <p>La onda forma un anillo, como un disco, y el texto va debajo. Muy reconocible como regalo.</p>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  // Deterministic fake waveform: louder in the middle, some rhythm
+  var n = 80, amp = [];
+  for (var i = 0; i < n; i++) {
+    var env = Math.sin(Math.PI * i / n) * 0.7 + 0.3;
+    var beat = 0.55 + 0.45 * Math.abs(Math.sin(i * 1.7) * Math.cos(i * 0.37));
+    amp.push(Math.max(0.06, env * beat));
+  }
+  var ns = "http://www.w3.org/2000/svg";
+  function rect(g, x, y, w, h) {
+    var r = document.createElementNS(ns, "rect");
+    r.setAttribute("x", x); r.setAttribute("y", y);
+    r.setAttribute("width", w); r.setAttribute("height", h); r.setAttribute("rx", w / 2);
+    g.appendChild(r);
+  }
+  var m = document.getElementById("w-minimal");
+  amp.forEach(function (a, i) { var h = a * 50; rect(m, i * 2, -h / 2, 1.1, h); });
+  var b = document.getElementById("w-bold");
+  amp.forEach(function (a, i) { var h = a * 150; rect(b, i * 2.65, -h / 2, 2, h); });
+  var c = document.getElementById("w-circular");
+  var k = 120;
+  for (var j = 0; j < k; j++) {
+    var a = amp[Math.floor(j * n / k)], ang = 2 * Math.PI * j / k - Math.PI / 2;
+    var r0 = 45, r1 = r0 + a * 32;
+    var l = document.createElementNS(ns, "line");
+    l.setAttribute("x1", Math.cos(ang) * r0); l.setAttribute("y1", Math.sin(ang) * r0);
+    l.setAttribute("x2", Math.cos(ang) * r1); l.setAttribute("y2", Math.sin(ang) * r1);
+    c.appendChild(l);
+  }
+})();
+</script>

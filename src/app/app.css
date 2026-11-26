@@ -1,0 +1,16 @@
+:root { font-family: system-ui, sans-serif; color: #222; background: #eceae4; }
+body { margin: 0; }
+.dropzone { display: grid; grid-template-columns: 300px 1fr; min-height: 100vh; }
+aside { background: #fff; padding: 16px 20px; overflow-y: auto; max-height: 100vh; box-sizing: border-box; }
+h1 { font-size: 1.2rem; margin: 0 0 12px; }
+.controls { display: flex; flex-direction: column; gap: 10px; font-size: 0.9rem; }
+.controls label { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.controls fieldset { border: 1px solid #ddd; border-radius: 6px; display: flex; flex-direction: column; gap: 8px; }
+.controls input[type='text'], .controls input:not([type]), .controls select { width: 150px; }
+.controls .file { justify-content: center; padding: 10px; border: 1px dashed #999; border-radius: 6px; cursor: pointer; }
+.controls .file input { display: none; }
+.controls button { padding: 10px; font-size: 1rem; cursor: pointer; }
+[role='alert'] { color: #b00020; }
+main { display: flex; align-items: center; justify-content: center; padding: 24px; }
+.preview svg { width: auto; height: calc(100vh - 48px); max-width: 100%; box-shadow: 0 4px 24px rgba(0, 0, 0, 0.2); }
+.hint { color: #666; font-size: 1.1rem; }
